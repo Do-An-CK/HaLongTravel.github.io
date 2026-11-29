@@ -134,6 +134,7 @@ header {
 .hero-content {
     max-width: 800px;
     padding: 2rem;
+    animation: fadeUp 0.9s ease-out;
 }
 
 .hero h1 {
@@ -768,4 +769,19 @@ footer {
 
 .footer-bottom p {
     margin-bottom: 0.5rem;
+}
+
+/* Các khối hiện dần khi cuộn tới */
+.reveal {
+    opacity: 0;
+}
+
+.reveal.show {
+    opacity: 1;
+    animation: fadeUp 0.7s ease-out backwards;
+}
+/* Hiệu ứng động */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
