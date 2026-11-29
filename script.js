@@ -202,3 +202,26 @@ document.addEventListener('DOMContentLoaded', function () {
         fillAccount(); // điền lại thông tin tài khoản ngay sau khi reset form
     });
 });
+
+// ===== Hiệu ứng động bằng jQuery =====
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.jQuery) return;
+
+    $(function () {
+        // Các khối hiện dần khi cuộn tới, lệch nhau 0.1 giây trong cùng một hàng
+        const $items = $('.feature-item, .experience-card, .attraction-card, .dish-card, .seafood-item, .culture-card, .custom-item, .location-item, .modern-item, .contact-item');
+        $items.addClass('reveal').each(function () {
+            const index = $(this).parent().children('.reveal').index(this) % 3;
+            $(this).css('animation-delay', index * 0.1 + 's');
+        });
+
+        const revealOnScroll = function () {
+            const bottom = $(window).scrollTop() + $(window).height() - 60;
+            $('.reveal:not(.show)').each(function () {
+                if ($(this).offset().top < bottom) $(this).addClass('show');
+            });
+        };
+        $(window).on('scroll resize', revealOnScroll);
+        revealOnScroll();
+    });
+});
