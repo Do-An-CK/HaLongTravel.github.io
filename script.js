@@ -137,6 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Đăng xuất
         $('#btnLogout').on('click', function () {
             localStorage.removeItem('currentUser');
+            $('#navLogout').remove();  
             showHello();
             msg('info', 'Đã đăng xuất.');
         });
