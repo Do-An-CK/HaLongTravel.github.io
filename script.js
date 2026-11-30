@@ -1,15 +1,5 @@
 // script.js - JavaScript chung cho toàn bộ website
 
-// Hàm load các component như navbar, footer 
-function loadComponent(elementId, filePath) {
-    fetch(filePath)
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById(elementId).innerHTML = data;
-        })
-        .catch(error => console.error(`Lỗi khi load ${filePath}:`, error));
-}
-
 // Bật/tắt menu điều hướng 
 function initNavToggle() {
     const navToggle = document.getElementById('navToggle');
